@@ -91,7 +91,7 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "mojuba"
-version = "0.0.2-dev.5+20261228.705594a"
+version = "0.1.0-dev.7+20261228.9dbba5e"
 dependencies = [
  "base64",
  "hmac",
