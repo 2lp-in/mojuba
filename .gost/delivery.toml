@@ -1,0 +1,9 @@
+# Manifesto Declarativo de Entrega Contínua (CD) — mojuba
+#
+# Biblioteca (crate Rust): sem binários, sem serviços — nenhum alvo
+# de presença web se aplica além da página mínima do repo. O canal
+# de entrega da mojuba são os registros Cargo, pelo rito de release
+# em ticket próprio (posterior ao Dia Zero):
+# - canal dev: registro da casa (crates.2lp.in), pacotes públicos;
+# - canal estável: publicação somente a partir de tag de release
+#   limpa, quando o ticket de publicação desenhar o canal.
