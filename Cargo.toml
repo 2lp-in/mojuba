@@ -1,0 +1,13 @@
+[package]
+name = "mojuba"
+version = "0.0.2-dev.2+20261228.afe791a"
+edition = "2024"
+description = "Crate de sessão SASL/SCRAM de cliente, pura e sem I/O — a autenticação compartilhada do Sereno e do Cochicho"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
