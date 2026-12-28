@@ -1,6 +1,6 @@
 [package]
 name = "mojuba"
-version = "0.1.0-dev.12+20261228.eb284d6"
+version = "0.1.0-dev.13+20261228.754683f"
 edition = "2024"
 description = "Crate de sessão SASL/SCRAM de cliente, pura e sem I/O — a autenticação compartilhada do Sereno e do Cochicho"
 license = "GPL-3.0-or-later"
