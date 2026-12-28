@@ -62,7 +62,9 @@ fn contrato_success_verificado_de_verdade() {
     let desafio = servidor.desafio(&sessao.inicial());
     let resposta = sessao.responder(&desafio).unwrap();
     let sucesso = servidor.conclusao(&resposta, false);
-    sessao.concluir(&sucesso).expect("assinatura correta conclui");
+    sessao
+        .concluir(&sucesso)
+        .expect("assinatura correta conclui");
 
     // Assinatura adulterada: recusa nomeada na conclusão.
     let mut sessao = SessaoScram::nova(USUARIO, SENHA, &oferecidos).unwrap();
@@ -106,8 +108,8 @@ fn sem_scram_utilizavel_recusa_nomeada_com_os_oferecidos() {
         "SCRAM-SHA-1-PLUS".to_string(),
     ];
     assert_eq!(
-        SessaoScram::nova(USUARIO, SENHA, &oferecidos),
-        Err(ErroMojuba::SemMecanismoAceitavel {
+        SessaoScram::nova(USUARIO, SENHA, &oferecidos).err(),
+        Some(ErroMojuba::SemMecanismoAceitavel {
             oferecidos: oferecidos.clone()
         }),
         "PLAIN não é aceito e -PLUS não casa pelo nome puro"

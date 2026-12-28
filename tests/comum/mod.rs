@@ -42,8 +42,7 @@ fn hmac(alg: Alg, chave: &[u8], dados: &[u8]) -> Vec<u8> {
             mac.finalize().into_bytes().to_vec()
         }
         Alg::Sha256 => {
-            let mut mac =
-                <Hmac<sha2::Sha256>>::new_from_slice(chave).expect("hmac aceita a chave");
+            let mut mac = <Hmac<sha2::Sha256>>::new_from_slice(chave).expect("hmac aceita a chave");
             mac.update(dados);
             mac.finalize().into_bytes().to_vec()
         }
@@ -140,9 +139,7 @@ impl ServidorScram {
     pub fn conclusao(&mut self, resposta_b64: &str, adulterar: bool) -> String {
         let estado = self.estado.take().expect("o desafio veio antes");
         let texto = String::from_utf8(desb64(resposta_b64)).expect("client-final em utf-8");
-        let (sem_prova, prova_b64) = texto
-            .rsplit_once(",p=")
-            .expect("o client-final traz p=");
+        let (sem_prova, prova_b64) = texto.rsplit_once(",p=").expect("o client-final traz p=");
         assert!(
             sem_prova.starts_with("c=biws,"),
             "o client-final declara o gs2 `n,,` em c=biws: veio `{sem_prova}`"

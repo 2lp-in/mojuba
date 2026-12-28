@@ -26,7 +26,7 @@ impl SessaoScram {
 }
 
 pub fn codificar(payload: &[u8]) -> String;
-pub fn decodificar(texto: &str) -> Result<Vec<u8>, ErroMojuba>;
+pub fn decodificar(texto: &str) -> Result<Vec<u8>, ErroBase64>;
 ```
 
 - `nova` escolhe o mecanismo **pelos nomes oferecidos** na features
@@ -92,7 +92,10 @@ pub enum ErroMojuba {
 
 O consumidor traduz `ErroMojuba` pro seu próprio tipo de erro
 (Sereno: `ErroTransporte`; Cochicho: idem) — a mojuba não conhece
-os erros de ninguém.
+os erros de ninguém. Os ajudantes de base64 têm erro próprio e
+sem estágio (`ErroBase64`): quem chama sabe em que estágio está;
+a sessão, por dentro, o traduz pra `Base64Invalida` com o estágio
+certo.
 
 ## Testes de contrato
 

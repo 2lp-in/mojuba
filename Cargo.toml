@@ -1,9 +1,13 @@
 [package]
 name = "mojuba"
-version = "0.0.2-dev.5+20261228.705594a"
+version = "0.0.2-dev.6+20261228.09979db"
 edition = "2024"
 description = "Crate de sessão SASL/SCRAM de cliente, pura e sem I/O — a autenticação compartilhada do Sereno e do Cochicho"
 license = "GPL-3.0-or-later"
+
+[dependencies]
+sasl = "0.5"
+base64 = "0.22"
 
 [dev-dependencies]
 # A bancada SCRAM dos testes de contrato (servidor encenado à
