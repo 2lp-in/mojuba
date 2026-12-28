@@ -1,9 +1,18 @@
 [package]
 name = "mojuba"
-version = "0.0.2-dev.4+20261228.084cd01"
+version = "0.0.2-dev.5+20261228.705594a"
 edition = "2024"
 description = "Crate de sessão SASL/SCRAM de cliente, pura e sem I/O — a autenticação compartilhada do Sereno e do Cochicho"
 license = "GPL-3.0-or-later"
+
+[dev-dependencies]
+# A bancada SCRAM dos testes de contrato (servidor encenado à
+# mão): HMAC/PBKDF2 explícitos, sem o mecanismo servidor da
+# crate `sasl` como oráculo.
+hmac = "0.12"
+sha1 = "0.10"
+sha2 = "0.10"
+base64 = "0.22"
 
 [profile.release]
 opt-level = 3
